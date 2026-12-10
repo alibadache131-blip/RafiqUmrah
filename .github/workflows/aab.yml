@@ -1,0 +1,21 @@
+name: Build AAB (Google Play)
+on: [push, workflow_dispatch]
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Build release bundle
+        run: |
+          unzip -o RafiqUmrah-AndroidStudio.zip
+          cd RafiqUmrah
+          chmod +x gradlew
+          ./gradlew bundleRelease --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RafiqUmrah-aab
+          path: RafiqUmrah/app/build/outputs/bundle/release/*.aab
